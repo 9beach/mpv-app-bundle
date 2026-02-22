@@ -14,8 +14,8 @@ if [ "x$MPV_APP_BUNDLE_MPV_PATH" = "x" ]; then
 	exit 1
 fi
 
-if [ -d /Applications/mpv.app ]; then
-	echo "/Applications/mpv.app is already installed."
+if [ -d "$MPV_APP_BUNDLE_APP_PATH" ]; then
+	echo "$MPV_APP_BUNDLE_APP_PATH is already installed."
 	echo "Please remove it and try again."
 	exit 1
 fi
