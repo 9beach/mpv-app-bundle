@@ -5,8 +5,8 @@ MPV_APP_BUNDLE_APP_PATH="/Applications/$MPV_APP_BUNDLE_APP_NAME"
 MPV_APP_BUNDLE_MPV_PATH="$(which mpv)"
 MPV_APP_BUNDLE_ICON_PATH="mpv.icns"
 
-if ! [ "x$ALT_ICON" = "x" ]; then
-	MPV_APP_BUNDLE_ICON_PATH=$ALT_ICON
+if ! [ "x$MPV_APP_BUNDLE_ALT_ICON" = "x" ]; then
+	MPV_APP_BUNDLE_ICON_PATH=$MPV_APP_BUNDLE_ALT_ICON
 fi
 
 if [ "x$MPV_APP_BUNDLE_MPV_PATH" = "x" ]; then
