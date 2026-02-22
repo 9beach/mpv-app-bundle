@@ -1,15 +1,15 @@
 #!/bin/bash
 
-APP_NAME="mpv.app"
-APP_PATH="/Applications/$APP_NAME"
-MPV_PATH="$(which mpv)"
-ICON_PATH="mpv.icns"
+MPV_APP_BUNDLE_APP_NAME="mpv.app"
+MPV_APP_BUNDLE_APP_PATH="/Applications/$MPV_APP_BUNDLE_APP_NAME"
+MPV_APP_BUNDLE_MPV_PATH="$(which mpv)"
+MPV_APP_BUNDLE_ICON_PATH="mpv.icns"
 
 if ! [ "x$ALT_ICON" = "x" ]; then
-	ICON_PATH=$ALT_ICON
+	MPV_APP_BUNDLE_ICON_PATH=$ALT_ICON
 fi
 
-if [ "x$MPV_PATH" = "x" ]; then
+if [ "x$MPV_APP_BUNDLE_MPV_PATH" = "x" ]; then
 	echo "Please install mpv with homebrew and run this script again."
 	exit 1
 fi
@@ -20,25 +20,25 @@ if [ -d /Applications/mpv.app ]; then
 	exit 1
 fi
 
-if ! [ -f "$ICON_PATH" ]; then
-	echo "Please set ICON_PATH correctly."
+if ! [ -f "$MPV_APP_BUNDLE_ICON_PATH" ]; then
+	echo "Please set MPV_APP_BUNDLE_ICON_PATH correctly."
 	exit 1
 fi
 
-mkdir -p "$APP_PATH/Contents/MacOS"
-mkdir -p "$APP_PATH/Contents/Resources"
+mkdir -p "$MPV_APP_BUNDLE_APP_PATH/Contents/MacOS"
+mkdir -p "$MPV_APP_BUNDLE_APP_PATH/Contents/Resources"
 
-cat <<EOL > "$APP_PATH/Contents/MacOS/mpv-wrapper"
+cat <<EOL > "$MPV_APP_BUNDLE_APP_PATH/Contents/MacOS/mpv-wrapper"
 #!/bin/bash
 
 [ -d /opt/homebrew/bin ] && export PATH="$PATH:/opt/homebrew/bin"
 [ -d /usr/local/bin ] && export PATH="$PATH:/usr/local/bin"
 
-$MPV_PATH --player-operation-mode=pseudo-gui "\$@"
+$MPV_APP_BUNDLE_MPV_PATH --player-operation-mode=pseudo-gui "\$@"
 EOL
-chmod +x "$APP_PATH/Contents/MacOS/mpv-wrapper"
+chmod +x "$MPV_APP_BUNDLE_APP_PATH/Contents/MacOS/mpv-wrapper"
 
-cat <<EOL > "$APP_PATH/Contents/Info.plist"
+cat <<EOL > "$MPV_APP_BUNDLE_APP_PATH/Contents/Info.plist"
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
@@ -217,6 +217,6 @@ cat <<EOL > "$APP_PATH/Contents/Info.plist"
 </plist>
 EOL
 
-cp "$ICON_PATH" "$APP_PATH/Contents/Resources/mpv.icns"
+cp "$MPV_APP_BUNDLE_ICON_PATH" "$MPV_APP_BUNDLE_APP_PATH/Contents/Resources/mpv.icns"
 
-echo "$APP_NAME has been created and moved to Applications folder."
+echo "$MPV_APP_BUNDLE_APP_NAME has been created and moved to Applications folder."
